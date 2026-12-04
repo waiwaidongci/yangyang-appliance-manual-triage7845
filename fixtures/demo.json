@@ -1,0 +1,337 @@
+[
+  {
+    "action": "register_model",
+    "data": {
+      "model": "45-BA",
+      "category": "washer",
+      "label": "Kiri washer",
+      "aliases": [
+        "KIRI-45"
+      ]
+    },
+    "expect": {
+      "model": "45-BA"
+    }
+  },
+  {
+    "action": "stage_manual",
+    "data": {
+      "model": "45-BA",
+      "revision": 1,
+      "edition": "Retail leaflet revision 1",
+      "sections": [
+        {
+          "section": "panel",
+          "page": "4",
+          "title": "User control panel"
+        },
+        {
+          "section": "support",
+          "page": "9",
+          "title": "Service appointment"
+        },
+        {
+          "section": "loads",
+          "page": "11",
+          "title": "Normal wash loads"
+        }
+      ],
+      "routes": [
+        {
+          "route": "display-loop",
+          "codes": [
+            "E42"
+          ],
+          "terms": [
+            "repeating display code",
+            "屏幕提示重复"
+          ],
+          "start": "code-repeat",
+          "nodes": [
+            {
+              "node": "code-repeat",
+              "kind": "observe",
+              "section": "panel",
+              "question": "display-repeats",
+              "yes": "go-support",
+              "no": "standby"
+            },
+            {
+              "node": "go-support",
+              "kind": "support",
+              "section": "support",
+              "action": "contact-support"
+            },
+            {
+              "node": "standby",
+              "kind": "resolved",
+              "section": "panel"
+            }
+          ]
+        },
+        {
+          "route": "wash-load",
+          "codes": [
+            "E19"
+          ],
+          "terms": [
+            "oversized wet load",
+            "甩干衣物过多"
+          ],
+          "start": "load-size",
+          "nodes": [
+            {
+              "node": "load-size",
+              "kind": "observe",
+              "section": "loads",
+              "question": "large-load",
+              "yes": "recheck",
+              "no": "go-support"
+            },
+            {
+              "node": "recheck",
+              "kind": "ordinary-check",
+              "section": "loads",
+              "action": "check-load"
+            },
+            {
+              "node": "go-support",
+              "kind": "support",
+              "section": "support",
+              "action": "contact-support"
+            }
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "revision": 1,
+      "routes": 2
+    }
+  },
+  {
+    "action": "publish_manual",
+    "data": {
+      "model": "45-BA",
+      "revision": 1
+    },
+    "expect": {
+      "state": "published"
+    }
+  },
+  {
+    "action": "start_diagnosis",
+    "data": {
+      "model": "KIRI-45",
+      "fault_code": "ｅ４２",
+      "session": "daily-wash"
+    },
+    "expect": {
+      "state": "observe",
+      "question": "display-repeats",
+      "model": "45-BA",
+      "revision": 1,
+      "step": 1
+    }
+  },
+  {
+    "action": "record_observation",
+    "data": {
+      "session": "daily-wash",
+      "step": 1,
+      "question": "display-repeats",
+      "choice": false
+    },
+    "expect": {
+      "state": "resolved",
+      "step": 2,
+      "replayed_observation": false
+    }
+  },
+  {
+    "action": "record_observation",
+    "data": {
+      "session": "daily-wash",
+      "step": 1,
+      "question": "display-repeats",
+      "choice": false
+    },
+    "expect": {
+      "state": "resolved",
+      "step": 2,
+      "replayed_observation": true
+    }
+  },
+  {
+    "action": "stage_manual",
+    "data": {
+      "model": "45-BA",
+      "revision": 2,
+      "edition": "Retail leaflet revision 2",
+      "sections": [
+        {
+          "section": "panel",
+          "page": "6",
+          "title": "User control panel"
+        },
+        {
+          "section": "support",
+          "page": "9",
+          "title": "Service appointment"
+        },
+        {
+          "section": "loads",
+          "page": "11",
+          "title": "Normal wash loads"
+        }
+      ],
+      "routes": [
+        {
+          "route": "display-loop",
+          "codes": [
+            "E42"
+          ],
+          "terms": [
+            "repeating display code",
+            "屏幕提示重复"
+          ],
+          "start": "code-repeat",
+          "nodes": [
+            {
+              "node": "code-repeat",
+              "kind": "observe",
+              "section": "panel",
+              "question": "display-repeats",
+              "yes": "go-support",
+              "no": "standby"
+            },
+            {
+              "node": "go-support",
+              "kind": "support",
+              "section": "support",
+              "action": "contact-support"
+            },
+            {
+              "node": "standby",
+              "kind": "resolved",
+              "section": "panel"
+            }
+          ]
+        },
+        {
+          "route": "wash-load",
+          "codes": [
+            "E19"
+          ],
+          "terms": [
+            "oversized wet load",
+            "甩干衣物过多"
+          ],
+          "start": "load-size",
+          "nodes": [
+            {
+              "node": "load-size",
+              "kind": "observe",
+              "section": "loads",
+              "question": "large-load",
+              "yes": "recheck",
+              "no": "go-support"
+            },
+            {
+              "node": "recheck",
+              "kind": "ordinary-check",
+              "section": "loads",
+              "action": "check-load"
+            },
+            {
+              "node": "go-support",
+              "kind": "support",
+              "section": "support",
+              "action": "contact-support"
+            }
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "publish_manual",
+    "data": {
+      "model": "45-BA",
+      "revision": 2
+    },
+    "expect": {
+      "revision": 2,
+      "state": "published"
+    }
+  },
+  {
+    "action": "diagnosis_trace",
+    "data": {
+      "session": "daily-wash"
+    },
+    "expect": {
+      "state": "manual-changed",
+      "current_revision": 2,
+      "observations": []
+    }
+  },
+  {
+    "action": "start_diagnosis",
+    "data": {
+      "model": "45-BA",
+      "fault_code": "E42",
+      "session": "new-wash"
+    },
+    "expect": {
+      "state": "observe",
+      "revision": 2,
+      "step": 1
+    }
+  },
+  {
+    "action": "record_observation",
+    "data": {
+      "session": "new-wash",
+      "step": 1,
+      "question": "display-repeats",
+      "choice": "hazard"
+    },
+    "expect": {
+      "state": "safety-escalation",
+      "reason": "reported-hazard"
+    }
+  },
+  {
+    "action": "register_model",
+    "data": {
+      "model": "46-BA",
+      "category": "washer",
+      "label": "Kiri compact",
+      "aliases": [
+        "KIRI-45"
+      ]
+    },
+    "expect": {
+      "model": "46-BA"
+    }
+  },
+  {
+    "action": "preview_diagnosis",
+    "data": {
+      "model": "KIRI-45",
+      "fault_code": "E42"
+    },
+    "expect": {
+      "state": "needs-model",
+      "reason": "ambiguous",
+      "candidates": [
+        "45-BA",
+        "46-BA"
+      ]
+    }
+  }
+]
