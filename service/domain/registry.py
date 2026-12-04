@@ -52,6 +52,14 @@ def configure(db):
             FOREIGN KEY(model,revision) REFERENCES appliance_manuals(model,revision)
         )
     """)
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS appliance_manual_codes(
+            model TEXT NOT NULL, revision INTEGER NOT NULL, fault_code TEXT NOT NULL,
+            route TEXT NOT NULL,
+            PRIMARY KEY(model,revision,fault_code),
+            FOREIGN KEY(model,revision) REFERENCES appliance_manuals(model,revision)
+        )
+    """)
 
 
 def device(db, data):
@@ -106,6 +114,12 @@ def stage(db, data):
     if previous and previous["checksum"] != checksum:
         raise ValueError("Manual editions cannot be overwritten")
     db.execute("INSERT OR IGNORE INTO appliance_manuals VALUES(?,?,?,?,?)", (model, revision, edition, checksum, content))
+    for identifier, record in sections["routes"].items():
+        for fault_code in record["codes"]:
+            db.execute(
+                "INSERT OR IGNORE INTO appliance_manual_codes VALUES(?,?,?,?)",
+                (model, revision, fault_code, identifier),
+            )
     return {"model": model, "revision": revision, "checksum": checksum, "routes": len(sections["routes"])}
 
 

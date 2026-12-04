@@ -1,10 +1,11 @@
 """Route model-specific appliance observations to verified manual sections."""
-from . import intent, journey, registry, tree
+from . import intent, journey, registry, search, tree
 
 
 def configure(db):
     registry.configure(db)
     journey.configure(db)
+    search.configure(db)
 
 
 def model_lookup(db, data):
@@ -155,6 +156,9 @@ ACTIONS = {
     "diagnosis_progress": journey.progress,
     "diagnosis_trace": journey.trace,
     "discard_diagnosis": journey.discard,
+    "open_code_search": search.open_search,
+    "issue_code_search_page": search.issue_page,
+    "read_code_search_page": search.read_page,
 }
 
-REPLAY_ACTIONS = ("register_model", "stage_manual")
+REPLAY_ACTIONS = ("register_model", "stage_manual", "open_code_search")

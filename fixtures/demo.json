@@ -333,5 +333,55 @@
         "46-BA"
       ]
     }
+  },
+  {
+    "action": "open_code_search",
+    "data": {
+      "search": "shop-floor",
+      "fault_code": "ｅ４２"
+    },
+    "expect": {
+      "search": "shop-floor",
+      "fault_code": "E42",
+      "created": true
+    }
+  },
+  {
+    "action": "issue_code_search_page",
+    "data": {
+      "search": "shop-floor",
+      "page": 1,
+      "page_size": 5
+    },
+    "expect": {
+      "page": 1,
+      "issued": true,
+      "exhausted": true
+    }
+  },
+  {
+    "action": "read_code_search_page",
+    "data": {
+      "search": "shop-floor",
+      "page": 1
+    },
+    "expect": {
+      "page": 1,
+      "returned": 1,
+      "dropped": []
+    }
+  },
+  {
+    "action": "issue_code_search_page",
+    "data": {
+      "search": "shop-floor",
+      "page": 1,
+      "page_size": 5
+    },
+    "expect": {
+      "page": 1,
+      "issued": false,
+      "exhausted": true
+    }
   }
 ]
